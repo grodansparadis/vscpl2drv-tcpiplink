@@ -229,6 +229,10 @@ find_package(Threads REQUIRED)
 #openssl
 find_package(OpenSSL REQUIRED)
 
+# expat (XML) and curl, used by the VSCP helper sources
+find_package(EXPAT REQUIRED)
+find_package(CURL REQUIRED)
+
 # Windows Libs
 IF(WIN32)
   #find_package(pthreads REQUIRED)
@@ -260,10 +264,6 @@ add_library(vscpl2drv-tcpiplink
   ${CMAKE_SOURCE_DIR}/src/vscpl2drv-tcpiplink.cpp
   ${CMAKE_SOURCE_DIR}/src/tcpiplink.h
   ${CMAKE_SOURCE_DIR}/src/tcpiplink.cpp
-  third_party/vscp/src/vscp/common/userlist.h
-  third_party/vscp/src/vscp/common/userlist.cpp
-  third_party/vscp/src/vscp/common/clientlist.h
-  third_party/vscp/src/vscp/common/clientlist.cpp
   third_party/Mustache/mustache.hpp
   third_party/spdlog/include
   third_party/vscp/src/vscp/common/vscp.h
@@ -277,9 +277,11 @@ add_library(vscpl2drv-tcpiplink
   third_party/vscp/src/vscp/common/mdf.cpp
   third_party/vscp/src/vscp/common/vscphelper.h
   third_party/vscp/src/vscp/common/vscphelper.cpp
+  third_party/vscp/src/vscp/common/vscphelperlogging.cpp
+  third_party/vscp/src/vscp/common/hlo.cpp
+  third_party/vscp/src/vscp/common/vscphelperlogging-forward.cpp
+  third_party/vscp/src/common/vscphelper-common.cpp
   third_party/vscp/src/vscp/common/canal.h
-  third_party/vscp/src/common/sockettcp.h
-  third_party/vscp/src/common/sockettcp.c
   third_party/vscp/src/common/vscpbase64.h
   third_party/vscp/src/common/vscpbase64.c
   third_party/vscp/src/common/vscp-aes.h
@@ -338,7 +340,8 @@ ELSE()
     Threads::Threads
     OpenSSL::SSL 
     OpenSSL::Crypto
-    ${EXPAT_LIBRARIES})
+    EXPAT::EXPAT
+    CURL::libcurl)
 ENDIF()
 
 # Install

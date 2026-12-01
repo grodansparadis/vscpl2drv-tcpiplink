@@ -11,6 +11,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 - Build against vscp v26.12.1.3 (third_party/vscp submodule, was d75d4f5c6)
 - The package installer shows the license (CPACK_RESOURCE_FILE_LICENSE)
+- The driver builds and loads again with current vscp (the build has failed since 2026-11-15): userlist, clientlist and sockettcp are no longer in vscp and the driver does not use them; the VSCP helper logging, helper-common and HLO sources are compiled in; expat and curl are linked (expat was not linked at all on Linux, so the driver could not be loaded)
 - The vscp submodule (third_party/vscp) points to the latest vscp master (d75d4f5c6)
 - Man page vscpl2drv-tcpiplink(1) describes the driver and its configuration file. It is converted from man/vscpl2drv-tcpiplink.1.md with pandoc when the driver is built and installed in share/man/man1; old man page scripts and generated files are removed
 - Fix the CI checksum step: readable SHA256SUMS files, bash 3.2 on macOS, and jobs that run in a subfolder
