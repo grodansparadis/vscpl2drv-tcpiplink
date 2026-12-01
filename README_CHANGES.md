@@ -36,6 +36,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 - Added info about level II driver api (8ee29b6)
 - Updated docs (60f7c60)
 - Fixed format that should not be there (server settings in mqtt part of json) (35e0854)
+- The Linux packages are built on Ubuntu 22.04, so they install and load on Debian 12 and Ubuntu 22.04/24.04, and the .deb depends on the runtime libraries the driver needs (it depended on libexpat-dev and libssl-dev)
 
 ## v15.0.0 - 2021-06-29
 

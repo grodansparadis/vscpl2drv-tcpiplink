@@ -11,7 +11,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:  
       matrix:
-        os: [ubuntu-latest]
+        # The oldest supported Ubuntu, so the .deb also runs on Debian 12 and
+        # Ubuntu 22.04/24.04 (ubuntu-latest needs a newer glibc)
+        os: [ubuntu-22.04]
 
     steps:
     # https://github.com/actions/checkout  
