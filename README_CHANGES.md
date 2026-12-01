@@ -7,6 +7,10 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v15.1.0 - 2026-12-01
+
+- Build against vscp v26.12.1.3 (third_party/vscp submodule, was d75d4f5c6)
+- The package installer shows the license (CPACK_RESOURCE_FILE_LICENSE)
 - The vscp submodule (third_party/vscp) points to the latest vscp master (d75d4f5c6)
 - Man page vscpl2drv-tcpiplink(1) describes the driver and its configuration file. It is converted from man/vscpl2drv-tcpiplink.1.md with pandoc when the driver is built and installed in share/man/man1; old man page scripts and generated files are removed
 - Fix the CI checksum step: readable SHA256SUMS files, bash 3.2 on macOS, and jobs that run in a subfolder
