@@ -1,6 +1,6 @@
 # vscpl2drv-tcpiplink
 
-<img src="https://vscp.org/images/logo.png" width="100">
+<img src="./logo.png" width="100">
 
   * **Available for**: Linux, Windows
   * **Driver Linux**: libvscpl2drv-tcpiplink.so
