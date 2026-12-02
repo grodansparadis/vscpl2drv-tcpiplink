@@ -39,3 +39,6 @@ dist/
 # misc
 build
 man/build
+
+# Codacy tooling
+.codacy/
