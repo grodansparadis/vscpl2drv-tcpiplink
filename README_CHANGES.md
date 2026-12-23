@@ -7,6 +7,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Fix: a log file that cannot be opened no longer stops the driver: it is reported, and the driver logs without it. The log file is only opened when file logging is enabled.
+
 ## v15.1.0 - 2026-12-01
 
 - Build against vscp v26.12.1.3 (third_party/vscp submodule, was d75d4f5c6)
